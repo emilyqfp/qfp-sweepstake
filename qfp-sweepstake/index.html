@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QFP World Cup 2026 Sweepstake</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange: #FF5600;
+  --orange-tint: #FFF5F0;
+  --orange-border: #FFD4C0;
+  --dark: #333333;
+  --mid: #4D4D4D;
+  --muted: #888888;
+  --light: #999999;
+  --faint: #AAAAAA;
+  --bg: #FAFAFA;
+  --surface: #FFFFFF;
+  --subtle: #F5F5F5;
+  --border: #E8E8E8;
+  --border-light: #F0F0F0;
+  --green: #2A7D4F;
+  --green-bg: #EAF3DE;
+  --green-border: #C0DD97;
+  --red: #CC2200;
+  --red-bg: #FCEBEB;
+  --font: 'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --radius: 10px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font); background: var(--bg); color: var(--dark); min-height: 100vh; }
+
+/* HEADER */
+.header {
+  background: var(--surface); border-bottom: 3px solid var(--orange);
+  padding: 0 28px; position: sticky; top: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between; height: 64px;
+}
+.brand-eyebrow { font-size: 9px; font-weight: 700; color: var(--orange); letter-spacing: 2.5px; text-transform: uppercase; }
+.brand-title { font-size: 17px; font-weight: 700; color: var(--dark); }
+.header-right { display: flex; align-items: center; gap: 12px; }
+.live-pill { display: flex; align-items: center; gap: 5px; background: var(--orange); color: white; font-size: 9px; font-weight: 800; letter-spacing: 1.5px; padding: 4px 10px; border-radius: 20px; }
+.live-dot { width: 5px; height: 5px; border-radius: 50%; background: white; animation: blink 1.4s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1}50%{opacity:0.2} }
+.refresh-btn { display: flex; align-items: center; gap: 5px; font-family: var(--font); font-size: 11px; font-weight: 600; color: var(--muted); background: none; border: 1px solid var(--border); border-radius: 6px; padding: 5px 11px; cursor: pointer; transition: all 0.15s; }
+.refresh-btn:hover { background: var(--subtle); color: var(--dark); }
+.spin { display: inline-block; }
+.spin.go { animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* TABS */
+.tabs { background: var(--surface); border-bottom: 1px solid var(--border); display: flex; padding: 0 28px; overflow-x: auto; }
+.tab-btn { font-family: var(--font); font-size: 11px; font-weight: 700; color: var(--light); background: none; border: none; border-bottom: 2px solid transparent; padding: 14px 16px; cursor: pointer; letter-spacing: 1px; text-transform: uppercase; transition: color 0.15s, border-color 0.15s; white-space: nowrap; }
+.tab-btn:hover { color: var(--dark); }
+.tab-btn.active { color: var(--orange); border-bottom-color: var(--orange); }
+
+.main { max-width: 960px; margin: 0 auto; padding: 24px 28px 60px; }
+.section-label { font-size: 10px; font-weight: 700; color: var(--light); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; }
+
+/* STATUS BAR */
+.status-bar { font-size: 11px; font-weight: 600; padding: 9px 14px; border-radius: 6px; margin-bottom: 16px; }
+.status-bar.ok { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+.status-bar.warn { background: #FFF8E1; color: #7D5A00; border: 1px solid #FFE082; }
+
+/* CARDS */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 12px; }
+.card-header { padding: 12px 16px; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+.card-date { font-size: 13px; font-weight: 700; color: var(--dark); }
+.today-card { border-color: var(--orange); border-width: 2px; }
+.today-pill { background: var(--orange); color: white; font-size: 9px; font-weight: 800; letter-spacing: 1px; padding: 2px 8px; border-radius: 20px; text-transform: uppercase; margin-right: 6px; }
+.stage-tag { font-size: 9px; font-weight: 700; color: var(--light); letter-spacing: 1px; text-transform: uppercase; background: var(--subtle); padding: 2px 7px; border-radius: 4px; }
+
+/* MATCH ROW */
+.match-row { padding: 11px 16px; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.match-row:last-child { border-bottom: none; }
+.match-row.my-match { background: var(--orange-tint); }
+.match-teams { flex: 1; display: flex; align-items: center; gap: 7px; min-width: 200px; flex-wrap: wrap; }
+.flag { font-size: 18px; flex-shrink: 0; line-height: 1; }
+.team { font-size: 13px; font-weight: 500; color: var(--dark); }
+.team.mine { color: var(--orange); font-weight: 700; }
+.vs-sep { font-size: 10px; color: var(--faint); font-weight: 500; }
+.match-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; justify-content: flex-end; }
+
+/* SCORE */
+.score { background: var(--subtle); border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: 15px; font-weight: 700; color: var(--dark); min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; }
+.score.live { border-color: var(--orange); color: var(--orange); background: var(--orange-tint); }
+.score.sched { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+/* CHIPS */
+.chip { font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 4px; letter-spacing: 0.5px; text-transform: uppercase; white-space: nowrap; }
+.chip-live { background: var(--orange-tint); color: var(--orange); border: 1px solid var(--orange-border); }
+.chip-ft { background: var(--subtle); color: var(--muted); }
+.chip-clash { background: var(--orange-tint); color: var(--orange); border: 1px solid var(--orange-border); }
+
+/* OWNER ROW */
+.owner-row { padding: 4px 16px 9px; display: flex; gap: 5px; flex-wrap: wrap; }
+.owner-tag { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 4px; background: var(--subtle); color: var(--muted); border: 1px solid var(--border); }
+.owner-tag.mine { background: var(--orange-tint); color: var(--orange); border-color: var(--orange-border); font-weight: 700; }
+
+/* FILTER PILLS */
+.filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.filter-pill { font-family: var(--font); font-size: 10px; font-weight: 700; letter-spacing: 0.5px; padding: 5px 14px; border-radius: 20px; border: 1px solid var(--border); background: none; color: var(--muted); cursor: pointer; transition: all 0.15s; }
+.filter-pill:hover { background: var(--subtle); color: var(--dark); }
+.filter-pill.active { background: var(--orange); border-color: var(--orange); color: white; }
+
+/* STATS */
+.stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 18px; }
+.stat-box { background: var(--subtle); border-radius: 8px; padding: 14px 16px; }
+.stat-n { font-size: 24px; font-weight: 700; color: var(--dark); line-height: 1; }
+.stat-n.accent { color: var(--orange); }
+.stat-l { font-size: 10px; font-weight: 700; color: var(--light); letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+.stat-s { font-size: 11px; color: var(--faint); margin-top: 2px; }
+
+/* LEADERBOARD */
+.lb-row { display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border-light); }
+.lb-row:last-child { border-bottom: none; }
+.lb-rank { font-size: 16px; min-width: 28px; padding-top: 1px; }
+.lb-info { flex: 1; min-width: 0; }
+.lb-name { font-size: 13px; font-weight: 700; color: var(--dark); }
+.lb-name.me { color: var(--orange); }
+.lb-record { font-size: 10px; color: var(--faint); margin-top: 1px; margin-bottom: 4px; }
+.lb-teams { display: flex; gap: 4px; flex-wrap: wrap; }
+.lb-team { font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 4px; background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+.lb-team.out { background: var(--subtle); color: var(--faint); border-color: var(--border); text-decoration: line-through; opacity: 0.6; }
+.lb-pts { font-size: 14px; font-weight: 800; color: var(--orange); min-width: 48px; text-align: right; padding-top: 1px; }
+
+/* BULLETIN */
+.bulletin-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; }
+.bulletin-body { font-size: 13px; line-height: 1.8; color: var(--dark); white-space: pre-wrap; min-height: 120px; }
+.bulletin-body.placeholder { color: var(--light); font-style: italic; }
+.bulletin-actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.btn { font-family: var(--font); font-size: 12px; font-weight: 700; padding: 8px 16px; border-radius: 6px; cursor: pointer; transition: all 0.15s; border: 1px solid var(--border); background: none; color: var(--dark); }
+.btn:hover { background: var(--subtle); }
+.btn-orange { background: var(--orange); border-color: var(--orange); color: white; }
+.btn-orange:hover { background: #e04d00; }
+.btn-ghost { color: var(--muted); border-color: var(--border-light); }
+.tone-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.tone-pill { font-family: var(--font); font-size: 10px; font-weight: 700; padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border); background: none; color: var(--muted); cursor: pointer; transition: all 0.15s; }
+.tone-pill.active { background: var(--dark); border-color: var(--dark); color: white; }
+.tone-pill:hover:not(.active) { background: var(--subtle); }
+
+/* MY TEAMS */
+.my-teams-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 20px; }
+.team-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.team-card-top { padding: 18px 16px 14px; text-align: center; border-bottom: 1px solid var(--border-light); }
+.team-flag-big { font-size: 42px; display: block; margin-bottom: 8px; line-height: 1; }
+.team-card-name { font-size: 14px; font-weight: 700; color: var(--dark); }
+.team-card-pts { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.team-match { padding: 8px 14px; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; gap: 7px; font-size: 11px; }
+.team-match:last-child { border-bottom: none; }
+.tm-date { color: var(--faint); min-width: 34px; font-weight: 500; }
+.tm-opp { flex: 1; color: var(--dark); }
+.tm-result { font-weight: 800; min-width: 55px; text-align: right; }
+.tm-result.w { color: var(--green); }
+.tm-result.l { color: var(--red); }
+.tm-result.d { color: var(--muted); }
+.tm-result.sched { color: var(--faint); font-weight: 500; }
+
+/* INFO BOX */
+.info-box { background: var(--orange-tint); border: 1px solid var(--orange-border); border-radius: var(--radius); padding: 18px 20px; }
+.info-box h3 { font-size: 13px; font-weight: 700; color: var(--orange); margin-bottom: 8px; }
+.info-box p { font-size: 12px; color: var(--mid); line-height: 1.8; }
+.info-box code { background: white; border: 1px solid var(--orange-border); border-radius: 4px; padding: 1px 5px; font-size: 11px; font-family: monospace; color: var(--orange); }
+
+/* LOADING */
+.loading { padding: 60px 20px; text-align: center; color: var(--light); font-size: 13px; }
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); margin: 0 2px; animation: dp 1.2s ease-in-out infinite; }
+.dot:nth-child(2){animation-delay:0.2s}.dot:nth-child(3){animation-delay:0.4s}
+@keyframes dp{0%,100%{opacity:0.2;transform:scale(0.8)}50%{opacity:1;transform:scale(1.1)}}
+
+@media(max-width:640px){
+  .main{padding:16px 16px 60px}
+  .header{padding:0 16px}
+  .my-teams-grid{grid-template-columns:1fr}
+  .stats-row{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <div class="brand-eyebrow">Quite Frankly Productions</div>
+    <div class="brand-title">World Cup 2026 Sweepstake ⚽</div>
+  </div>
+  <div class="header-right">
+    <div class="live-pill"><div class="live-dot"></div>LIVE</div>
+    <button class="refresh-btn" onclick="refreshAll()">
+      <span class="spin" id="spin">↻</span> Refresh
+    </button>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('matches',this)">Matches</button>
+  <button class="tab-btn" onclick="showTab('leaderboard',this)">Leaderboard</button>
+  <button class="tab-btn" onclick="showTab('bulletin',this)">Slack Bulletin</button>
+  <button class="tab-btn" onclick="showTab('myteams',this)">My Teams</button>
+</div>
+
+<div class="main">
+  <div id="tab-matches"><div class="loading"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div></div>
+  <div id="tab-leaderboard" style="display:none"></div>
+  <div id="tab-bulletin" style="display:none"></div>
+  <div id="tab-myteams" style="display:none"></div>
+</div>
+
+<script>
+// ── SWEEPSTAKE ──────────────────────────────────────────────────────────────
+const SWEEPSTAKE = [
+  {owner:'Lies',      teams:['Brazil','DR Congo']},
+  {owner:'Ben P',     teams:['USA','Jordan','Croatia']},
+  {owner:'Katie',     teams:['Sweden','Czech Republic','Switzerland']},
+  {owner:'Sitara',    teams:['Belgium','Cape Verde','Ghana']},
+  {owner:'Claire',    teams:['Argentina','Egypt']},
+  {owner:'Ness',      teams:['Portugal','Haiti','Senegal']},
+  {owner:'Emily',     teams:['Morocco','Paraguay','Tunisia']},
+  {owner:'Mariana',   teams:['England','Panama','Curaçao']},
+  {owner:'Andrea',    teams:['Netherlands','Iraq','Turkey']},
+  {owner:'Jez',       teams:['Japan','Bosnia','Norway']},
+  {owner:'Sally',     teams:['Ecuador','Saudi Arabia','South Korea']},
+  {owner:'Luna',      teams:['Germany','Uzbekistan']},
+  {owner:'Catherine', teams:['Austria','South Africa','France']},
+  {owner:'Bobby',     teams:['Spain','New Zealand','Iran']},
+  {owner:'Matilde',   teams:['Ivory Coast','Australia','Algeria']},
+  {owner:'Sam',       teams:['Uruguay','Scotland','Colombia']},
+  {owner:'Charlotte', teams:['Mexico','Canada','Qatar']}
+];
+const ME = 'Emily';
+const MY_TEAMS = ['Morocco','Paraguay','Tunisia'];
+
+const FLAGS = {
+  'Brazil':'🇧🇷','DR Congo':'🇨🇩','USA':'🇺🇸','Jordan':'🇯🇴','Croatia':'🇭🇷',
+  'Sweden':'🇸🇪','Czech Republic':'🇨🇿','Switzerland':'🇨🇭','Belgium':'🇧🇪',
+  'Cape Verde':'🇨🇻','Ghana':'🇬🇭','Argentina':'🇦🇷','Egypt':'🇪🇬',
+  'Portugal':'🇵🇹','Haiti':'🇭🇹','Senegal':'🇸🇳','Morocco':'🇲🇦',
+  'Paraguay':'🇵🇾','Tunisia':'🇹🇳','England':'🏴󠁧󠁢󠁥󠁮󠁧󠁿','Panama':'🇵🇦',
+  'Curaçao':'🇨🇼','Netherlands':'🇳🇱','Iraq':'🇮🇶','Turkey':'🇹🇷',
+  'Japan':'🇯🇵','Bosnia':'🇧🇦','Norway':'🇳🇴','Ecuador':'🇪🇨',
+  'Saudi Arabia':'🇸🇦','South Korea':'🇰🇷','Germany':'🇩🇪','Uzbekistan':'🇺🇿',
+  'Austria':'🇦🇹','South Africa':'🇿🇦','France':'🇫🇷','Spain':'🇪🇸',
+  'New Zealand':'🇳🇿','Iran':'🇮🇷','Ivory Coast':'🇨🇮','Australia':'🇦🇺',
+  'Algeria':'🇩🇿','Uruguay':'🇺🇾','Scotland':'🏴󠁧󠁢󠁳󠁣󠁴󠁿','Colombia':'🇨🇴',
+  'Mexico':'🇲🇽','Canada':'🇨🇦','Qatar':'🇶🇦','TBD':'❓'
+};
+
+// Map API names → our names
+const NAME_MAP = {
+  'United States':'USA','Czechia':'Czech Republic',
+  'Bosnia and Herzegovina':'Bosnia','Côte d\'Ivoire':'Ivory Coast',
+  'Korea Republic':'South Korea','Congo DR':'DR Congo',
+  'Iran (Islamic Republic of)':'Iran','Curaçao':'Curaçao',
+  'Curacao':'Curaçao'
+};
+
+// ── STATE ───────────────────────────────────────────────────────────────────
+let allMatches = [];
+let usingLiveData = false;
+let activeStage = 'all';
+let activeTone = 'banter';
+let lastRefreshed = null;
+let generatedBulletin = '';
+
+// ── HELPERS ─────────────────────────────────────────────────────────────────
+const norm = n => NAME_MAP[n] || n;
+const getFlag = n => FLAGS[norm(n)] || FLAGS[n] || '🏳';
+function getOwner(name) {
+  const n = norm(name).toLowerCase().trim();
+  for (const e of SWEEPSTAKE)
+    for (const t of e.teams)
+      if (t.toLowerCase() === n) return e.owner;
+  return null;
+}
+const isMyTeam = n => MY_TEAMS.some(t => t.toLowerCase() === norm(n).toLowerCase());
+const todayStr = () => new Date().toISOString().split('T')[0];
+const friendlyDate = d => new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+const localTime = utc => new Date(utc).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+
+function stageLabel(s) {
+  return {'GROUP_STAGE':'Group Stage','ROUND_OF_32':'Round of 32','LAST_16':'Round of 16',
+    'QUARTER_FINALS':'Quarter-finals','SEMI_FINALS':'Semi-finals',
+    'THIRD_PLACE':'Third-place','FINAL':'Final'}[s] || s || 'Group Stage';
+}
+
+// ── FETCH ───────────────────────────────────────────────────────────────────
+async function fetchMatches() {
+  try {
+    const res = await fetch('/api/matches');
+    if (!res.ok) throw new Error('API returned ' + res.status);
+    const data = await res.json();
+    if (!data.matches || !data.matches.length) throw new Error('No matches in response');
+
+    allMatches = data.matches.map(m => ({
+      id: m.id,
+      date: m.utcDate.split('T')[0],
+      utcDate: m.utcDate,
+      stage: stageLabel(m.stage),
+      matchday: m.matchday,
+      group: m.group || null,
+      team1: norm(m.homeTeam.name || 'TBD'),
+      team2: norm(m.awayTeam.name || 'TBD'),
+      score1: m.score && m.score.fullTime ? m.score.fullTime.home : null,
+      score2: m.score && m.score.fullTime ? m.score.fullTime.away : null,
+      status: m.status === 'FINISHED' ? 'finished'
+             : (m.status === 'IN_PLAY' || m.status === 'PAUSED') ? 'live'
+             : 'scheduled',
+      minute: m.minute || null
+    }));
+
+    usingLiveData = true;
+    lastRefreshed = new Date();
+  } catch(e) {
+    console.warn('Live fetch failed:', e.message);
+    usingLiveData = false;
+    lastRefreshed = new Date();
+    if (!allMatches.length) allMatches = getFallback();
+  }
+}
+
+// ── FALLBACK (known fixtures — shown only if API unreachable) ────────────────
+function getFallback() {
+  return [
+    {date:'2026-06-11',stage:'Group Stage',team1:'Mexico',team2:'South Africa',score1:null,score2:null,status:'scheduled',utcDate:'2026-06-11T20:00:00Z'},
+    {date:'2026-06-11',stage:'Group Stage',team1:'South Korea',team2:'Czech Republic',score1:null,score2:null,status:'scheduled',utcDate:'2026-06-11T23:00:00Z'},
+    {date:'2026-06-12',stage:'Group Stage',team1:'Canada',team2:'Bosnia',score1:null,score2:null,status:'scheduled',utcDate:'2026-06-12T19:00:00Z'},
+    {date:'2026-06-12',stage:'Group Stage',team1:'USA',team2:'Paraguay',score1:null,score2:null,status:'scheduled',utcDate:'2026-06-12T22:00:00Z'},
+    {date:'2026-06-13',stage:'Group Stage',team1:'Scotland',team2:'Haiti',score1:null,score2:null,status:'scheduled',utcDate:'2026-06-13T18:00:00Z'},
+    {date:'2026-06-17',stage:'Group Stage',team1:'England',team2:'Croatia',score1:null,score2:null,status:'scheduled',utcDate:'2026-06-17T19:00:00Z'},
+    {date:'2026-06-17',stage:'Group Stage',team1:'Scotland',team2:'Brazil',score1:null,score2:null,status:'scheduled',utcDate:'2026-06-17T22:00:00Z'},
+    {date:'2026-06-19',stage:'Group Stage',team1:'USA',team2:'Australia',score1:null,score2:null,status:'scheduled',utcDate:'2026-06-19T20:00:00Z'},
+    {date:'2026-06-19',stage:'Group Stage',team1:'Scotland',team2:'Morocco',score1:null,score2:null,status:'scheduled',utcDate:'2026-06-19T23:00:00Z'},
+    {date:'2026-06-20',stage:'Group Stage',team1:'Brazil',team2:'Haiti',score1:null,score2:null,status:'scheduled',utcDate:'2026-06-20T01:30:00Z'},
+    {date:'2026-06-20',stage:'Group Stage',team1:'Turkey',team2:'Paraguay',score1:null,score2:null,status:'scheduled',utcDate:'2026-06-20T04:00:00Z'},
+    {date:'2026-06-20',stage:'Group Stage',team1:'Netherlands',team2:'Sweden',score1:null,score2:null,status:'scheduled',utcDate:'2026-06-20T18:00:00Z'},
+    {date:'2026-06-20',stage:'Group Stage',team1:'Germany',team2:'Ivory Coast',score1:null,score2:null,status:'scheduled',utcDate:'2026-06-20T21:00:00Z'},
+    {date:'2026-06-21',stage:'Group Stage',team1:'England',team2:'Ghana',score1:null,score2:null,status:'scheduled',utcDate:'2026-06-21T20:00:00Z'},
+    {date:'2026-06-25',stage:'Group Stage',team1:'England',team2:'Panama',score1:null,score2:null,status:'scheduled',utcDate:'2026-06-25T18:00:00Z'},
+    {date:'2026-06-28',stage:'Round of 32',team1:'TBD',team2:'TBD',score1:null,score2:null,status:'scheduled',utcDate:'2026-06-28T17:00:00Z'},
+    {date:'2026-07-04',stage:'Round of 16',team1:'TBD',team2:'TBD',score1:null,score2:null,status:'scheduled',utcDate:'2026-07-04T18:00:00Z'},
+    {date:'2026-07-09',stage:'Quarter-finals',team1:'TBD',team2:'TBD',score1:null,score2:null,status:'scheduled',utcDate:'2026-07-09T19:00:00Z'},
+    {date:'2026-07-14',stage:'Semi-finals',team1:'TBD',team2:'TBD',score1:null,score2:null,status:'scheduled',utcDate:'2026-07-14T20:00:00Z'},
+    {date:'2026-07-18',stage:'Third-place',team1:'TBD',team2:'TBD',score1:null,score2:null,status:'scheduled',utcDate:'2026-07-18T15:00:00Z'},
+    {date:'2026-07-19',stage:'Final',team1:'TBD',team2:'TBD',score1:null,score2:null,status:'scheduled',utcDate:'2026-07-19T20:00:00Z'},
+  ];
+}
+
+// ── LEADERBOARD ─────────────────────────────────────────────────────────────
+function calcLeaderboard() {
+  const pts={}, w={}, d={}, l={}, elim={};
+  for (const e of SWEEPSTAKE) { pts[e.owner]=0; w[e.owner]=0; d[e.owner]=0; l[e.owner]=0; }
+  for (const m of allMatches) {
+    if (m.status !== 'finished' || m.score1 === null || m.score2 === null) continue;
+    const o1=getOwner(m.team1), o2=getOwner(m.team2);
+    if (m.score1 > m.score2) {
+      if(o1){pts[o1]+=3;w[o1]++;} if(o2){l[o2]++;elim[m.team2]=true;}
+    } else if (m.score2 > m.score1) {
+      if(o2){pts[o2]+=3;w[o2]++;} if(o1){l[o1]++;elim[m.team1]=true;}
+    } else {
+      if(o1){pts[o1]++;d[o1]++;} if(o2){pts[o2]++;d[o2]++;}
+    }
+  }
+  return SWEEPSTAKE.map(e=>({
+    owner:e.owner, teams:e.teams,
+    pts:pts[e.owner]||0, wins:w[e.owner]||0, draws:d[e.owner]||0, losses:l[e.owner]||0, elim
+  })).sort((a,b)=>b.pts-a.pts||b.wins-a.wins);
+}
+
+// ── STATUS BAR ──────────────────────────────────────────────────────────────
+function statusBar() {
+  const t = lastRefreshed ? lastRefreshed.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}) : '';
+  return usingLiveData
+    ? `<div class="status-bar ok">✅ Live data — all ${allMatches.length} matches loaded. Updated ${t}</div>`
+    : `<div class="status-bar warn">⚠️ Using cached schedule — live data unavailable right now. Try refreshing. Last tried: ${t}</div>`;
+}
+
+// ── RENDER: MATCHES ─────────────────────────────────────────────────────────
+function renderMatches() {
+  const today = todayStr();
+  let matches = activeStage === 'all' ? allMatches.slice() : allMatches.filter(m=>m.stage===activeStage);
+  const byDate = {};
+  for (const m of matches) { if(!byDate[m.date])byDate[m.date]=[]; byDate[m.date].push(m); }
+  const dates = Object.keys(byDate).sort();
+  const stages = ['all','Group Stage','Round of 32','Round of 16','Quarter-finals','Semi-finals','Third-place','Final'];
+  const updatedStr = lastRefreshed ? lastRefreshed.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}) : '';
+
+  let h = statusBar();
+  h += `<div class="section-label"><span>${allMatches.length} matches — full tournament</span><span>${updatedStr?'Updated '+updatedStr:''}</span></div>`;
+  h += `<div class="filter-row">${stages.map(s=>`<button class="filter-pill ${activeStage===s?'active':''}" onclick="filterStage('${s}')">${s==='all'?'All stages':s}</button>`).join('')}</div>`;
+
+  for (const date of dates) {
+    const ms = byDate[date];
+    const isToday = date === today;
+    const hasLive = ms.some(m=>m.status==='live');
+
+    h += `<div class="card ${isToday?'today-card':''}">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+          ${isToday?'<span class="today-pill">Today</span>':''}
+          <span class="card-date">${friendlyDate(date)}</span>
+          ${hasLive?'<span class="chip chip-live">● Live now</span>':''}
+        </div>
+        <div style="display:flex;align-items:center;gap:7px">
+          <span class="stage-tag">${ms[0]?.stage||''}</span>
+          <span style="font-size:11px;color:var(--light)">${ms.length} match${ms.length!==1?'es':''}</span>
+        </div>
+      </div>`;
+
+    for (const m of ms) {
+      const o1=getOwner(m.team1), o2=getOwner(m.team2);
+      const isClash = o1 && o2 && o1 !== o2;
+      const myMatch = isMyTeam(m.team1) || isMyTeam(m.team2);
+      const timeStr = m.utcDate ? localTime(m.utcDate) : 'TBC';
+
+      let scoreHtml;
+      if (m.status==='live') {
+        scoreHtml=`<span class="score live">${m.score1??0}–${m.score2??0}</span><span class="chip chip-live">${m.minute?m.minute+"'":'Live'}</span>`;
+      } else if (m.status==='finished') {
+        scoreHtml=`<span class="score">${m.score1??0}–${m.score2??0}</span><span class="chip chip-ft">FT</span>`;
+      } else {
+        scoreHtml=`<span class="score sched">${timeStr}</span>`;
+      }
+
+      h += `<div class="match-row ${myMatch?'my-match':''}">
+        <div class="match-teams">
+          <span class="flag">${getFlag(m.team1)}</span>
+          <span class="team ${isMyTeam(m.team1)?'mine':''}">${m.team1}</span>
+          <span class="vs-sep">vs</span>
+          <span class="team ${isMyTeam(m.team2)?'mine':''}">${m.team2}</span>
+          <span class="flag">${getFlag(m.team2)}</span>
+        </div>
+        <div class="match-right">
+          ${scoreHtml}
+          ${isClash?`<span class="chip chip-clash">⚔ ${o1} vs ${o2}</span>`:''}
+        </div>
+      </div>`;
+      if (o1||o2) {
+        h+=`<div class="owner-row">
+          ${o1?`<span class="owner-tag ${o1===ME?'mine':''}">${getFlag(m.team1)} ${o1===ME?'You — '+m.team1:o1+' — '+m.team1}</span>`:''}
+          ${o2?`<span class="owner-tag ${o2===ME?'mine':''}">${getFlag(m.team2)} ${o2===ME?'You — '+m.team2:o2+' — '+m.team2}</span>`:''}
+        </div>`;
+      }
+    }
+    h += '</div>';
+  }
+  document.getElementById('tab-matches').innerHTML = h;
+}
+
+// ── RENDER: LEADERBOARD ─────────────────────────────────────────────────────
+function renderLeaderboard() {
+  const ranked = calcLeaderboard();
+  const played = allMatches.filter(m=>m.status==='finished').length;
+  const clashes = allMatches.filter(m=>{const o1=getOwner(m.team1),o2=getOwner(m.team2);return o1&&o2&&o1!==o2;}).length;
+  const myPos = ranked.findIndex(r=>r.owner===ME)+1;
+
+  let h = statusBar();
+  h += `<div class="stats-row">
+    <div class="stat-box"><div class="stat-n">${played}</div><div class="stat-l">Played</div><div class="stat-s">matches with results</div></div>
+    <div class="stat-box"><div class="stat-n">${clashes}</div><div class="stat-l">QFP clashes</div><div class="stat-s">colleague showdowns</div></div>
+    <div class="stat-box"><div class="stat-n accent">${myPos||'–'}</div><div class="stat-l">Your position</div><div class="stat-s">out of ${SWEEPSTAKE.length}</div></div>
+  </div>
+  <div class="section-label" style="margin-bottom:12px">Standings</div>
+  <div class="card">`;
+
+  for (let i=0;i<ranked.length;i++) {
+    const r = ranked[i];
+    const medal = i===0?'🥇':i===1?'🥈':i===2?'🥉':`<span style="font-size:12px;color:var(--faint);font-weight:700">${i+1}</span>`;
+    h += `<div class="lb-row">
+      <div class="lb-rank">${medal}</div>
+      <div class="lb-info">
+        <div class="lb-name ${r.owner===ME?'me':''}">${r.owner===ME?'You (Emily)':r.owner}</div>
+        <div class="lb-record">${r.wins}W · ${r.draws}D · ${r.losses}L</div>
+        <div class="lb-teams">
+          ${r.teams.map(t=>`<span class="lb-team ${r.elim[t]?'out':''}">${getFlag(t)} ${t}</span>`).join('')}
+        </div>
+      </div>
+      <span class="lb-pts">${r.pts}pts</span>
+    </div>`;
+  }
+  h += '</div>';
+  document.getElementById('tab-leaderboard').innerHTML = h;
+}
+
+// ── RENDER: BULLETIN ────────────────────────────────────────────────────────
+function renderBulletin() {
+  const tones = [
+    {id:'banter',label:'🏴‍☠️ Office banter'},
+    {id:'pundit',label:'📺 Pundit mode'},
+    {id:'hype',  label:'🔥 Full hype'},
+    {id:'chaos', label:'🎲 Chaos energy'}
+  ];
+  let h = `<div class="section-label" style="margin-bottom:12px">Daily Slack message</div>
+  <div class="tone-row">${tones.map(t=>`<button class="tone-pill ${activeTone===t.id?'active':''}" onclick="setTone('${t.id}')">${t.label}</button>`).join('')}</div>
+  <div class="bulletin-wrap">
+    <div class="bulletin-body ${generatedBulletin?'':'placeholder'}" id="bulletin-body">${generatedBulletin||'Choose a tone and hit Generate — your Slack message appears here, ready to copy.'}</div>
+    <div class="bulletin-actions">
+      <button class="btn btn-orange" onclick="generateBulletin()">✨ Generate</button>
+      <button class="btn" id="copy-btn" onclick="copyBulletin()">📋 Copy</button>
+      <button class="btn btn-ghost" onclick="generatedBulletin='';renderBulletin()">Clear</button>
+    </div>
+  </div>
+  <div class="info-box" style="margin-top:16px">
+    <h3>🔁 Automate the daily message — free, 5 mins</h3>
+    <p>1. Go to <strong>zapier.com</strong> and create a free account<br>
+    2. New Zap → Trigger: <strong>Schedule by Zapier</strong> → Every day at 9:00am<br>
+    3. Action: <strong>Slack → Send Channel Message</strong><br>
+    4. Choose your channel — e.g. <code>#general</code> or create <code>#world-cup-2026</code><br>
+    5. Paste your favourite generated bulletin into the message<br><br>
+    Or ask whoever manages your Slack workspace to set up a <strong>Slack Workflow</strong> — same result, no Zapier needed.</p>
+  </div>`;
+  document.getElementById('tab-bulletin').innerHTML = h;
+}
+
+function setTone(t) { activeTone=t; renderBulletin(); }
+
+function generateBulletin() {
+  const today = todayStr();
+  const ranked = calcLeaderboard();
+  const todayMs = allMatches.filter(m=>m.date===today);
+  const recentMs = allMatches.filter(m=>m.status==='finished').slice(-6);
+  const top = ranked[0];
+  const myRank = ranked.findIndex(r=>r.owner===ME)+1;
+  const clashesToday = todayMs.filter(m=>{const o1=getOwner(m.team1),o2=getOwner(m.team2);return o1&&o2&&o1!==o2;});
+  const myMs = todayMs.filter(m=>isMyTeam(m.team1)||isMyTeam(m.team2));
+  const matchList = todayMs.map(m=>`${getFlag(m.team1)} ${m.team1} vs ${m.team2} ${getFlag(m.team2)}`).join('\n');
+  const recentList = recentMs.map(m=>`${m.team1} ${m.score1}–${m.score2} ${m.team2}`).join(' · ');
+
+  const gen = {
+    banter: () => {
+      const intros=['Good morning QFP! ☕⚽ Another day, another chance to absolutely destroy your colleagues\' dreams.','Rise and shine, Quite Frankly fam! The World Cup waits for no one.','Morning all! 👋 Your daily sweepstake bulletin has arrived.'];
+      const outros=['May the odds be ever in your favour. Or not. 🏆','Right then. Let\'s have it. ⚽🔥','Good luck everyone — you\'re going to need it. 😅'];
+      let msg = pick(intros)+'\n\n';
+      if(todayMs.length) msg+=`📅 *Today\'s matches:*\n${matchList}\n\n`;
+      else msg+=`📅 No matches today — enjoy the rest.\n\n`;
+      if(clashesToday.length){
+        msg+=`⚔️ *QFP CLASH${clashesToday.length>1?'ES':''}!*\n`;
+        for(const m of clashesToday){msg+=`${getOwner(m.team1)} vs ${getOwner(m.team2)} — it\'s personal. 👀\n`;}
+        msg+='\n';
+      }
+      if(myMs.length) msg+=`🇲🇦 Emily\'s watching closely today — Morocco, Paraguay, Tunisia, the dream is alive! 💪\n\n`;
+      if(recentMs.length) msg+=`📊 *Recent results:* ${recentList}\n\n`;
+      msg+=`🏅 *Leaderboard:* ${top.owner} leads on ${top.pts}pts`;
+      if(myRank>0) msg+=` · Emily is #${myRank}`;
+      msg+=`\n\n${pick(outros)}`;
+      return msg;
+    },
+    pundit: () => {
+      let msg=`*QFP World Cup Bulletin* ⚽\n\n`;
+      if(todayMs.length) msg+=`*Today\'s fixtures:*\n${matchList}\n\n`;
+      else msg+=`No fixtures today. A day to reflect.\n\n`;
+      if(clashesToday.length){const m=clashesToday[0];msg+=`*The standout clash:* ${getOwner(m.team1)} versus ${getOwner(m.team2)} — ${m.team1} against ${m.team2}. One goes home disappointed. That\'s the sweepstake.\n\n`;}
+      if(recentMs.length) msg+=`*Recent results:* ${recentList}\n\n`;
+      msg+=`*Standings:* ${top.owner} leads on ${top.pts} points.`;
+      if(myRank>0) msg+=` Emily — Morocco, Paraguay, Tunisia — sits at #${myRank}.`;
+      return msg;
+    },
+    hype: () => {
+      let msg=`🚨🚨 QFP WORLD CUP UPDATE 🚨🚨\n\n`;
+      if(todayMs.length) msg+=`TODAY\'S MATCHES:\n${matchList}\n\nTHIS IS MASSIVE.\n\n`;
+      else msg+=`No matches today but THE TENSION IS BUILDING!!!😤\n\n`;
+      if(clashesToday.length){msg+=`⚔️ COLLEAGUE CLASH!!! ⚔️\n`;for(const m of clashesToday){msg+=`${getOwner(m.team1).toUpperCase()} VS ${getOwner(m.team2).toUpperCase()}!!! UNBELIEVABLE!!!\n`;}msg+='\n';}
+      if(myMs.length) msg+=`EMILY\'S TEAMS IN ACTION TODAY! 🇲🇦 MOROCCO! PARAGUAY! TUNISIA! ANYTHING IS POSSIBLE!!!\n\n`;
+      if(recentMs.length) msg+=`RECENT RESULTS: ${recentList}\n\n`;
+      msg+=`LEADERBOARD: ${top.owner} ON ${top.pts}PTS!!! CAN ANYONE STOP THEM?! 🏆🔥`;
+      return msg;
+    },
+    chaos: () => {
+      const intros=['Good morning. The World Cup is happening. Are we okay with this?','Another day, another football. I have eaten breakfast. The sweepstake continues.','Football update: the ball is still round. Everything is fine.'];
+      let msg=pick(intros)+'\n\n';
+      if(todayMs.length) msg+=`Matches today (allegedly):\n${matchList}\n\nWill these be good? Statistics suggest: possibly.\n\n`;
+      if(clashesToday.length){const m=clashesToday[0];msg+=`${getOwner(m.team1)} and ${getOwner(m.team2)} are playing against each other which is either very exciting or completely irrelevant. It is both.\n\n`;}
+      if(myMs.length) msg+=`Emily has teams playing today. She seems optimistic about Morocco which is either brave or delusional — probably both.\n\n`;
+      if(recentMs.length) msg+=`Things that happened: ${recentList}. These are facts.\n\n`;
+      msg+=`${top.owner} leads the sweepstake. This may or may not continue. Good luck everyone.`;
+      return msg;
+    }
+  };
+
+  generatedBulletin = gen[activeTone]();
+  const el = document.getElementById('bulletin-body');
+  el.classList.remove('placeholder');
+  el.textContent = generatedBulletin;
+}
+
+function copyBulletin() {
+  if(!generatedBulletin) return;
+  navigator.clipboard.writeText(generatedBulletin).then(()=>{
+    const btn=document.getElementById('copy-btn');
+    btn.textContent='✅ Copied!';
+    setTimeout(()=>btn.textContent='📋 Copy',2500);
+  });
+}
+
+// ── RENDER: MY TEAMS ────────────────────────────────────────────────────────
+function renderMyTeams() {
+  let h = `<div class="section-label" style="margin-bottom:12px">Your teams, Emily</div><div class="my-teams-grid">`;
+  for (const team of MY_TEAMS) {
+    const tms = allMatches.filter(m=>m.team1.toLowerCase()===team.toLowerCase()||m.team2.toLowerCase()===team.toLowerCase());
+    const fin = tms.filter(m=>m.status==='finished');
+    const ww=fin.filter(m=>{const t1=m.team1.toLowerCase()===team.toLowerCase();return t1?m.score1>m.score2:m.score2>m.score1;}).length;
+    const dd=fin.filter(m=>m.score1===m.score2).length;
+    const ll=fin.length-ww-dd;
+    const pts=ww*3+dd;
+    h+=`<div class="team-card">
+      <div class="team-card-top">
+        <span class="team-flag-big">${getFlag(team)}</span>
+        <div class="team-card-name">${team}</div>
+        <div class="team-card-pts">${pts}pts · ${ww}W ${dd}D ${ll}L</div>
+      </div>`;
+    if(!tms.length) h+=`<div class="team-match"><span style="color:var(--faint)">No fixtures loaded yet</span></div>`;
+    for(const m of tms){
+      const isT1=m.team1.toLowerCase()===team.toLowerCase();
+      const opp=isT1?m.team2:m.team1;
+      let result='',cls='sched';
+      if(m.status==='finished'){
+        const myS=isT1?m.score1:m.score2,oppS=isT1?m.score2:m.score1;
+        result=myS>oppS?'W':myS<oppS?'L':'D';
+        cls=result==='W'?'w':result==='L'?'l':'d';
+        result=`${result} ${m.score1}–${m.score2}`;
+      } else if(m.status==='live'){
+        result=`🔴 ${m.score1}–${m.score2}`;cls='w';
+      } else {
+        result=m.utcDate?localTime(m.utcDate):'TBC';
+      }
+      h+=`<div class="team-match"><span class="tm-date">${m.date.slice(5)}</span><span class="tm-opp">${getFlag(opp)} vs ${opp}</span><span class="tm-result ${cls}">${result}</span></div>`;
+    }
+    h+='</div>';
+  }
+  h+=`</div><div class="section-label" style="margin-bottom:12px">All 17 participants</div><div class="card">`;
+  for(const e of SWEEPSTAKE){
+    h+=`<div class="lb-row"><span class="lb-name ${e.owner===ME?'me':''}" style="min-width:90px;flex-shrink:0">${e.owner===ME?'You':e.owner}</span><div class="lb-teams">${e.teams.map(t=>`<span class="lb-team">${getFlag(t)} ${t}</span>`).join('')}</div></div>`;
+  }
+  h+='</div>';
+  document.getElementById('tab-myteams').innerHTML = h;
+}
+
+// ── TABS + INIT ─────────────────────────────────────────────────────────────
+function showTab(id, btn) {
+  document.querySelectorAll('[id^="tab-"]').forEach(el=>el.style.display='none');
+  document.querySelectorAll('.tab-btn').forEach(el=>el.classList.remove('active'));
+  document.getElementById('tab-'+id).style.display='';
+  btn.classList.add('active');
+  if(id==='leaderboard') renderLeaderboard();
+  if(id==='bulletin') renderBulletin();
+  if(id==='myteams') renderMyTeams();
+}
+
+function filterStage(s) { activeStage=s; renderMatches(); }
+
+async function refreshAll() {
+  const spin = document.getElementById('spin');
+  spin.classList.add('go');
+  await fetchMatches();
+  renderMatches();
+  const active = document.querySelector('.tab-btn.active').textContent.toLowerCase();
+  if(active.includes('leader')) renderLeaderboard();
+  if(active.includes('team')) renderMyTeams();
+  spin.classList.remove('go');
+}
+
+async function init() {
+  await fetchMatches();
+  renderMatches();
+  setInterval(refreshAll, 90000);
+}
+init();
+</script>
+</body>
+</html>
